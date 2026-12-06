@@ -1,0 +1,176 @@
+{
+  "OpenSSH": [
+    {"version": "9.8", "cve": "CVE-2024-6387", "severity": "CRITICAL", "desc": "regreSSHion RCE", "msf_module": "exploit/linux/ssh/openssh_regreSSHion"},
+    {"version": "8.2", "cve": "CVE-2020-15778", "severity": "HIGH", "desc": "Command injection in scp", "msf_module": "exploit/linux/ssh/openssh_scp"},
+    {"version": "7.7", "cve": "CVE-2018-15473", "severity": "MEDIUM", "desc": "Username enumeration", "msf_module": "auxiliary/scanner/ssh/ssh_enumusers"},
+    {"version": "6.6.1", "cve": "CVE-2015-5600", "severity": "HIGH", "desc": "MaxAuthTries bypass", "msf_module": "auxiliary/scanner/ssh/ssh_login"}
+  ],
+  "Apache": [
+    {"version": "2.4.49", "cve": "CVE-2021-41773", "severity": "CRITICAL", "desc": "Path traversal RCE", "msf_module": "exploit/multi/http/apache_normalize_path_rce"},
+    {"version": "2.4.50", "cve": "CVE-2021-42013", "severity": "CRITICAL", "desc": "Path traversal RCE", "msf_module": "exploit/multi/http/apache_normalize_path_rce"},
+    {"version": "2.4.7", "cve": "CVE-2014-0226", "severity": "HIGH", "desc": "Race condition in mod_status", "msf_module": "auxiliary/scanner/http/apache_mod_status"}
+  ],
+  "nginx": [
+    {"version": "1.18.0", "cve": "CVE-2021-23017", "severity": "HIGH", "desc": "DNS resolver off-by-one", "msf_module": "auxiliary/scanner/http/nginx_version"}
+  ],
+  "Microsoft-IIS": [
+    {"version": "6.0", "cve": "CVE-2017-7269", "severity": "CRITICAL", "desc": "WebDAV Buffer Overflow RCE", "msf_module": "exploit/windows/iis/iis_webdav_upload_asp"}
+  ],
+  "vsftpd": [
+    {"version": "2.3.4", "cve": "CVE-2011-2523", "severity": "CRITICAL", "desc": "Backdoor command execution", "msf_module": "exploit/unix/ftp/vsftpd_234_backdoor"}
+  ],
+  "ProFTPD": [
+    {"version": "1.3.5", "cve": "CVE-2015-3306", "severity": "CRITICAL", "desc": "Remote code execution", "msf_module": "exploit/linux/ftp/proftp_telnet_iac"}
+  ],
+  "MySQL": [
+    {"version": "5.5.0", "cve": "CVE-2012-2122", "severity": "HIGH", "desc": "Authentication bypass", "msf_module": "auxiliary/scanner/mysql/mysql_authbypass_hashdump"},
+    {"version": "5.7.0", "cve": "CVE-2016-6662", "severity": "CRITICAL", "desc": "Remote root privilege escalation", "msf_module": "exploit/linux/mysql/mysql_yassl_getname"}
+  ],
+  "SMB": [
+    {"version": "Windows 7", "cve": "CVE-2017-0144", "severity": "CRITICAL", "desc": "EternalBlue SMB RCE", "msf_module": "exploit/windows/smb/ms17_010_eternalblue"},
+    {"version": "Windows 2008", "cve": "CVE-2020-1472", "severity": "CRITICAL", "desc": "Zerologon Privilege Escalation", "msf_module": "exploit/windows/dcerpc/cve_2020_1472_zerologon"}
+  ],
+  "Samba": [
+    {"version": "3.5.0", "cve": "CVE-2017-7494", "severity": "CRITICAL", "desc": "SambaCry Remote Code Execution", "msf_module": "exploit/linux/samba/is_known_pipename"}
+  ],
+  "Redis": [
+    {"version": "5.0.0", "cve": "CVE-2022-0543", "severity": "CRITICAL", "desc": "Lua sandbox escape RCE", "msf_module": "exploit/linux/redis/redis_replication_cmd_exec"}
+  ],
+  "Tomcat": [
+    {"version": "9.0.0", "cve": "CVE-2020-1938", "severity": "CRITICAL", "desc": "Ghostcat AJP File Read/Include", "msf_module": "auxiliary/admin/http/tomcat_ghostcat"}
+  ],
+  "PostgreSQL": [
+    {"version": "9.3.0", "cve": "CVE-2014-0067", "severity": "HIGH", "desc": "Privilege escalation", "msf_module": "auxiliary/scanner/postgres/postgres_version"}
+  ],
+  "RDP": [
+    {"version": "Windows", "cve": "CVE-2019-0708", "severity": "CRITICAL", "desc": "BlueKeep Remote Code Execution", "msf_module": "exploit/windows/rdp/cve_2019_0708_bluekeep_rce"}
+  ],
+  "Jenkins": [
+    {"version": "2.138.0", "cve": "CVE-2018-1000861", "severity": "CRITICAL", "desc": "Remote Code Execution via Stapler", "msf_module": "exploit/multi/http/jenkins_metaprogramming"},
+    {"version": "1.650", "cve": "CVE-2016-0792", "severity": "CRITICAL", "desc": "Java Deserialization RCE", "msf_module": "exploit/multi/http/jenkins_script_console"}
+  ],
+  "Jira": [
+    {"version": "8.0.0", "cve": "CVE-2019-11581", "severity": "CRITICAL", "desc": "Server-Side Template Injection RCE", "msf_module": "exploit/multi/http/jira_ssrf"}
+  ],
+  "F5 BIG-IP": [
+    {"version": "16.0.0", "cve": "CVE-2022-1388", "severity": "CRITICAL", "desc": "Authentication Bypass RCE", "msf_module": "exploit/linux/http/f5_icontrol_rce"}
+  ],
+  "Citrix": [
+    {"version": "13.0", "cve": "CVE-2019-19781", "severity": "CRITICAL", "desc": "Path Traversal RCE", "msf_module": "exploit/linux/http/citrix_dir_traversal_rce"}
+  ],
+  "Exchange": [
+    {"version": "15.0", "cve": "CVE-2021-34473", "severity": "CRITICAL", "desc": "ProxyShell RCE", "msf_module": "exploit/windows/http/exchange_proxyshell_rce"},
+    {"version": "15.1", "cve": "CVE-2021-26855", "severity": "CRITICAL", "desc": "ProxyLogon RCE", "msf_module": "exploit/windows/http/exchange_proxylogon_rce"}
+  ],
+  "WordPress": [
+    {"version": "5.0.0", "cve": "CVE-2019-8943", "severity": "HIGH", "desc": "Directory Traversal / RCE", "msf_module": "exploit/multi/http/wp_crop_rce"}
+  ],
+  "Drupal": [
+    {"version": "7.0", "cve": "CVE-2018-7600", "severity": "CRITICAL", "desc": "Drupalgeddon2 RCE", "msf_module": "exploit/unix/webapp/drupal_drupalgeddon2"}
+  ],
+  "Elasticsearch": [
+    {"version": "1.4.0", "cve": "CVE-2015-1427", "severity": "CRITICAL", "desc": "Groovy Sandbox Bypass RCE", "msf_module": "exploit/multi/elasticsearch/search_groovy_script"}
+  ],
+  "WebLogic": [
+    {"version": "10.3.6", "cve": "CVE-2020-14882", "severity": "CRITICAL", "desc": "Console Unauth RCE", "msf_module": "exploit/multi/http/weblogic_admin_handle_rce"}
+  ],
+  "VMware vCenter": [
+    {"version": "6.5", "cve": "CVE-2021-21972", "severity": "CRITICAL", "desc": "vSphere Client RCE", "msf_module": "exploit/multi/http/vmware_vcenter_uploadova_rce"}
+  ],
+  "Fortinet": [
+    {"version": "6.0.0", "cve": "CVE-2018-13379", "severity": "HIGH", "desc": "Path Traversal (Credential Leak)", "msf_module": "auxiliary/gather/fortios_vpnssl_traversal_creds"}
+  ],
+  "Zimbra": [
+    {"version": "8.8.15", "cve": "CVE-2022-27925", "severity": "CRITICAL", "desc": "Mailboxd Directory Traversal RCE", "msf_module": "exploit/linux/http/zimbra_cpio_cve_2022_41352"}
+  ],
+  "ColdFusion": [
+    {"version": "2018", "cve": "CVE-2018-13379", "severity": "CRITICAL", "desc": "Deserialization RCE", "msf_module": "exploit/windows/http/coldfusion_rds"}
+  ],
+  "Cisco": [
+    {"version": "9.0", "cve": "CVE-2018-0101", "severity": "CRITICAL", "desc": "Adaptive Security Appliance RCE", "msf_module": "exploit/linux/http/cisco_asa_asaasnmp_rce"}
+  ],
+  "SonicWall": [
+    {"version": "6.5", "cve": "CVE-2021-20038", "severity": "CRITICAL", "desc": "SSL VPN Unauth RCE", "msf_module": "exploit/linux/http/sonicwall_sslvpn_smcv2_rce"}
+  ],
+  "SolarWinds": [
+    {"version": "2020", "cve": "CVE-2020-10148", "severity": "CRITICAL", "desc": "Orion Platform Auth Bypass", "msf_module": "auxiliary/gather/solarwinds_orion_auth_bypass"}
+  ],
+  "Atlassian Confluence": [
+    {"version": "7.0.0", "cve": "CVE-2022-26134", "severity": "CRITICAL", "desc": "OGNL Injection RCE", "msf_module": "exploit/multi/http/atlassian_confluence_rce"}
+  ],
+  "GitLab": [
+    {"version": "13.0.0", "cve": "CVE-2021-22205", "severity": "CRITICAL", "desc": "ExifTool RCE", "msf_module": "exploit/multi/http/gitlab_exiftool_rce"}
+  ],
+  "Grafana": [
+    {"version": "8.0.0", "cve": "CVE-2021-43798", "severity": "HIGH", "desc": "Directory Traversal File Read", "msf_module": "auxiliary/gather/grafana_plugin_traversal"}
+  ],
+  "FTP (Serv-U)": [
+    {"version": "15.0", "cve": "CVE-2021-35211", "severity": "CRITICAL", "desc": "SSH RCE", "msf_module": "exploit/windows/ftp/servu_ssh_rce"}
+  ],
+  "Kubernetes": [
+    {"version": "1.20", "cve": "CVE-2020-8554", "severity": "MEDIUM", "desc": "MITM via External IP", "msf_module": "auxiliary/scanner/kubernetes/kubernetes_version"}
+  ],
+  "Docker": [
+    {"version": "19.03", "cve": "CVE-2019-5736", "severity": "CRITICAL", "desc": "runc Container Escape", "msf_module": "exploit/linux/local/docker_runc_escape"}
+  ],
+  "MongoDB": [
+    {"version": "3.6", "cve": "CVE-2019-2391", "severity": "HIGH", "desc": "Unauthorized Access", "msf_module": "auxiliary/scanner/mongodb/mongodb_login"}
+  ],
+  "HP Data Protector": [
+    {"version": "6.0", "cve": "CVE-2011-0923", "severity": "CRITICAL", "desc": "Remote Code Execution", "msf_module": "exploit/windows/misc/hp_dataprotector_exec"}
+  ],
+  "ManageEngine": [
+    {"version": "11.0", "cve": "CVE-2015-8299", "severity": "CRITICAL", "desc": "Remote Code Execution", "msf_module": "exploit/windows/http/manageengine_connectionid_cve_2022_47966"}
+  ],
+  "OpenSSL": [
+    {"version": "1.0.1", "cve": "CVE-2014-0160", "severity": "HIGH", "desc": "Heartbleed Memory Leak", "msf_module": "auxiliary/scanner/ssl/openssl_heartbleed"}
+  ],
+  "Shellshock": [
+    {"version": "Bash 4.3", "cve": "CVE-2014-6271", "severity": "CRITICAL", "desc": "Bash Environment Variable RCE", "msf_module": "exploit/multi/http/apache_mod_cgi_bash_env_exec"}
+  ],
+  "Log4j": [
+    {"version": "2.0", "cve": "CVE-2021-44228", "severity": "CRITICAL", "desc": "Log4Shell JNDI Injection", "msf_module": "exploit/multi/http/log4shell_header_injection"}
+  ],
+  "Spring4Shell": [
+    {"version": "5.3.0", "cve": "CVE-2022-22965", "severity": "CRITICAL", "desc": "Spring Framework RCE", "msf_module": "exploit/multi/http/spring_framework_rce"}
+  ],
+  "Node.js": [
+    {"version": "8.0.0", "cve": "CVE-2017-14849", "severity": "HIGH", "desc": "Directory Traversal", "msf_module": "auxiliary/gather/nodejs_path_traversal"}
+  ],
+  "Ruby on Rails": [
+    {"version": "5.0.0", "cve": "CVE-2019-5418", "severity": "HIGH", "desc": "File Content Disclosure", "msf_module": "auxiliary/gather/rails_file_content_disclosure"}
+  ],
+  "PHP": [
+    {"version": "7.0.0", "cve": "CVE-2019-11043", "severity": "CRITICAL", "desc": "Remote Code Execution (FPM)", "msf_module": "exploit/multi/http/php_fpm_rce"}
+  ],
+  "Laravel": [
+    {"version": "5.8.0", "cve": "CVE-2018-15133", "severity": "CRITICAL", "desc": "Deserialization RCE", "msf_module": "exploit/unix/webapp/laravel_token_unserialize_exec"}
+  ],
+  "Zabbix": [
+    {"version": "4.0.0", "cve": "CVE-2019-11409", "severity": "HIGH", "desc": "Authentication Bypass", "msf_module": "auxiliary/scanner/zabbix/zabbix_login"}
+  ],
+  "Splunk": [
+    {"version": "7.0.0", "cve": "CVE-2018-11409", "severity": "HIGH", "desc": "Information Disclosure", "msf_module": "auxiliary/gather/splunk_info_disclosure"}
+  ],
+  "QNAP": [
+    {"version": "4.0.0", "cve": "CVE-2019-7192", "severity": "CRITICAL", "desc": "Unauthenticated RCE", "msf_module": "exploit/linux/http/qnap_qts_rce"}
+  ],
+  "Dlink": [
+    {"version": "1.0", "cve": "CVE-2019-17621", "severity": "CRITICAL", "desc": "Command Injection", "msf_module": "exploit/linux/http/dlink_dir859_exec_unauth"}
+  ],
+  "TP-Link": [
+    {"version": "1.0", "cve": "CVE-2019-6985", "severity": "CRITICAL", "desc": "Remote Code Execution", "msf_module": "exploit/linux/http/tplink_wr940n_rce"}
+  ],
+  "Netgear": [
+    {"version": "1.0", "cve": "CVE-2016-1555", "severity": "CRITICAL", "desc": "Command Injection", "msf_module": "exploit/linux/http/netgear_r7000_rce"}
+  ],
+  "Zyxel": [
+    {"version": "4.0", "cve": "CVE-2020-29583", "severity": "CRITICAL", "desc": "Hardcoded Credentials", "msf_module": "auxiliary/gather/zyxel_ftp_creds"}
+  ],
+  "Siemens": [
+    {"version": "S7", "cve": "CVE-2019-10929", "severity": "CRITICAL", "desc": "Unauthenticated RCE", "msf_module": "exploit/linux/scada/siemens_s7_rce"}
+  ],
+  "Rockwell": [
+    {"version": "1756", "cve": "CVE-2019-10919", "severity": "CRITICAL", "desc": "Remote Code Execution", "msf_module": "exploit/windows/scada/rockwell_factorytalk_rce"}
+  ]
+}

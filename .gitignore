@@ -1,0 +1,7 @@
+build/
+reports/
+*.json
+*.txt
+!cve_db.json
+!wordlist.txt
+.DS_Store
