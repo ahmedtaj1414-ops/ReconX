@@ -77,8 +77,10 @@ ScanSummary Engine::run(const CliOptions& opts) {
                 // CVE Matching
                 auto cves = CveMatcher::match(res.serviceName, res.banner);
                 for (const auto& cve : cves) {
-                    summary.warnings.push_back("[CVE] " + res.serviceName + ":" + std::to_string(res.port) 
-                                             + " - " + cve.cveId + " (" + cve.severity + ") " + cve.description);
+                    std::string warnStr = "[CVE] " + res.serviceName + ":" + std::to_string(res.port) 
+                                        + " | " + cve.cveId + " | " + cve.severity + " | " + cve.description
+                                        + " | " + cve.msfModule;
+                    summary.warnings.push_back(warnStr);
                 }
             }
         }
@@ -86,7 +88,7 @@ ScanSummary Engine::run(const CliOptions& opts) {
         if (!anyOpen) {
             summary.warnings.push_back("[WARN] Port scan returned 0 open ports. Target might be firewalled or rate-limiting. Try specifying ports with -p and lowering threads with -T.");
         }
-    }
+    } // <-- YEH BRACKET MISSING THA
 
     // HTTP
     HttpResult httpRes = HttpAnalyzer::analyze("http://" + opts.target, opts.timeoutMs);

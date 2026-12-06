@@ -214,8 +214,38 @@ int main(int argc, char** argv) {
                 std::cout << "\n" << Color::CYAN << "  [ Vulnerabilities ]" << Color::RESET << "\n";
                 for (const auto& w : summary.warnings) {
                     if (w.find("[CVE]") != std::string::npos) {
+                        // Parse: [CVE] ssh:22 | CVE-2015-5600 | HIGH | MaxAuthTries bypass | auxiliary/scanner/ssh/ssh_login
                         std::string cveStr = w.substr(6); // Remove "[CVE] "
-                        std::cout << "    " << Color::RED << cveStr << Color::RESET << "\n";
+                        
+                        size_t pos1 = cveStr.find(" | ");
+                        size_t pos2 = cveStr.find(" | ", pos1 + 3);
+                        size_t pos3 = cveStr.find(" | ", pos2 + 3);
+                        size_t pos4 = cveStr.find(" | ", pos3 + 3);
+
+                        if (pos1 != std::string::npos && pos2 != std::string::npos && 
+                            pos3 != std::string::npos && pos4 != std::string::npos) {
+                            
+                            std::string servicePort = cveStr.substr(0, pos1);
+                            std::string cveId = cveStr.substr(pos1 + 3, pos2 - pos1 - 3);
+                            std::string severity = cveStr.substr(pos2 + 3, pos3 - pos2 - 3);
+                            std::string desc = cveStr.substr(pos3 + 3, pos4 - pos3 - 3);
+                            std::string msfModule = cveStr.substr(pos4 + 3);
+
+                            std::cout << "    " << Color::CYAN << "[" << servicePort << "] " 
+                                      << Color::RED << cveId << " (" << severity << ")" << Color::RESET 
+                                      << " - " << desc << "\n";
+                                      
+                            if (!msfModule.empty()) {
+                                std::cout << "        " << Color::YELLOW << "└── MSF Module: " 
+                                          << msfModule << Color::RESET << "\n";
+                                std::cout << "        " << Color::GREY << "    Verify: msfconsole -q -x \"use " 
+                                          << msfModule << "; set RHOSTS " << summary.target 
+                                          << "; check; exit\"" << Color::RESET << "\n";
+                            }
+                        } else {
+                            // Fallback
+                            std::cout << "    " << Color::RED << cveStr << Color::RESET << "\n";
+                        }
                     }
                 }
             } else {
