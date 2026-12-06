@@ -66,8 +66,10 @@ ScanSummary Engine::run(const CliOptions& opts) {
         auto portResults = PortScanner::scan(cfg);
         summary.ports = portResults;
 
+        bool anyOpen = false;
         for (auto& res : summary.ports) {
             if (res.state == PortState::Open) {
+                anyOpen = true;
                 res.serviceName = ServiceDetector::getServiceName(res.port);
                 res.banner = ServiceDetector::grabBanner(ip, res.port, opts.timeoutMs);
                 if (!res.banner.empty()) res.serviceConfirmed = true;
@@ -79,6 +81,10 @@ ScanSummary Engine::run(const CliOptions& opts) {
                                              + " - " + cve.cveId + " (" + cve.severity + ") " + cve.description);
                 }
             }
+        }
+        
+        if (!anyOpen) {
+            summary.warnings.push_back("[WARN] Port scan returned 0 open ports. Target might be firewalled or rate-limiting. Try specifying ports with -p and lowering threads with -T.");
         }
     }
 
@@ -100,4 +106,5 @@ ScanSummary Engine::run(const CliOptions& opts) {
 
     return summary;
 }
+
 } // namespace reconx

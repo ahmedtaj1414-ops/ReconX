@@ -101,7 +101,7 @@ int main(int argc, char** argv) {
             }
             
             if (openCount == 0) {
-                Terminal::warning("No open ports found. Server might be rate-limiting or firewall is blocking.");
+                Terminal::warning("No open ports found. Target might be firewalled or rate-limiting. Try specifying ports (-p) or lowering threads (-T).");
             } else {
                 Terminal::success("Scan complete. Found " + std::to_string(openCount) + " open port(s).");
             }
@@ -168,12 +168,17 @@ int main(int argc, char** argv) {
             // 1. PORTS
             if (!summary.ports.empty()) {
                 std::cout << "\n" << Color::CYAN << "  [ Ports ]" << Color::RESET << "\n";
+                bool hasOpen = false;
                 for (const auto& p : summary.ports) {
                     std::string col = (p.state == PortState::Open) ? Color::GREEN : Color::GREY;
                     std::cout << "    " << Color::CYAN << p.port << "\t" << col 
                               << portStateToString(p.state) << Color::RESET;
                     if (!p.serviceName.empty()) std::cout << " (" << p.serviceName << ")";
                     std::cout << "\n";
+                    if (p.state == PortState::Open) hasOpen = true;
+                }
+                if (!hasOpen) {
+                    Terminal::warning("No open ports found. Target might be firewalled or rate-limiting.");
                 }
             }
 
@@ -213,6 +218,9 @@ int main(int argc, char** argv) {
                         std::cout << "    " << Color::RED << cveStr << Color::RESET << "\n";
                     }
                 }
+            } else {
+                std::cout << "\n" << Color::CYAN << "  [ Vulnerabilities ]" << Color::RESET << "\n";
+                Terminal::metadata("No known CVEs matched.");
             }
 
             // 6. SUBDOMAINS
