@@ -7,7 +7,7 @@
 
 **ReconX** is a professional, Command-Line Interface (CLI) based network reconnaissance framework developed in **C++20**. Designed for Red Teamers, security professionals, and network administrators, it performs genuine network operations to map the attack surface of authorized targets.
 
-> **Created by:** [MAT14](https://github.com/ahmedtaj1414-ops)
+> **Created by:** [MAT14](https://github.com/mahmedtaj)
 
 ---
 
@@ -49,7 +49,7 @@ ReconX follows a strictly **modular architecture**:
 
 ```bash
 # Clone the repository
-git clone https://github.com/ahmedtaj1414-ops/ReconX.git
+git clone https://github.com/mahmedtaj/ReconX.git
 cd ReconX
 
 # Install dependencies (Kali/Debian)
