@@ -13,6 +13,43 @@ namespace reconx {
 static json cveDatabase;
 static bool loaded = false;
 
+// --- Semver-aware comparison -------------------------------------------------
+// Compares dotted version strings numerically segment-by-segment (not
+// lexicographically, and not via substring/prefix checks). This fixes the
+// false-positive class where e.g. "1.1" was treated as a prefix-match
+// against DB entry "1.18.0", or a DB version string happened to appear
+// as a substring elsewhere in the banner text.
+static std::vector<long> parseVersionSegments(const std::string& v) {
+    std::vector<long> parts;
+    std::stringstream ss(v);
+    std::string token;
+    while (std::getline(ss, token, '.')) {
+        std::string digits;
+        for (char c : token) {
+            if (std::isdigit(static_cast<unsigned char>(c))) digits += c;
+            else break;
+        }
+        try { parts.push_back(digits.empty() ? 0 : std::stol(digits)); }
+        catch (...) { parts.push_back(0); }
+    }
+    if (parts.empty()) parts.push_back(0);
+    return parts;
+}
+
+// Returns -1 if a<b, 0 if a==b, 1 if a>b (segment-wise numeric compare).
+static int compareVersions(const std::string& a, const std::string& b) {
+    auto pa = parseVersionSegments(a);
+    auto pb = parseVersionSegments(b);
+    size_t n = std::max(pa.size(), pb.size());
+    for (size_t i = 0; i < n; ++i) {
+        long va = i < pa.size() ? pa[i] : 0;
+        long vb = i < pb.size() ? pb[i] : 0;
+        if (va < vb) return -1;
+        if (va > vb) return 1;
+    }
+    return 0;
+}
+
 bool CveMatcher::loadDatabase(const std::string& path) {
     try {
         std::ifstream file(path);
@@ -86,31 +123,38 @@ std::vector<CveInfo> CveMatcher::match(const std::string& serviceName, const std
     if (!cveDatabase.contains(dbKey)) return results;
 
     // --- 4. Find matches ---
+    // NOTE: the local DB currently stores one specific affected version per
+    // entry (not a range), so matching must be EXACT. The previous
+    // prefix/substring checks below were the source of false positives and
+    // have been removed:
+    //   - version.rfind(dbVersion, 0) == 0 / dbVersion.rfind(version, 0) == 0
+    //     treat any version sharing a leading substring as a match, e.g.
+    //     "1.1" would match DB entry "1.18.0" (literal prefix "1.1").
+    //   - banner.find(dbVersion) matches the DB version string ANYWHERE in
+    //     the raw banner text, including unrelated numbers (build IDs,
+    //     dates in headers, etc.), not just the actual version field.
+    // Comparison is done with compareVersions() (semver-aware: numeric
+    // per-segment), not plain string equality, so "1.18.0" vs "1.18" still
+    // match correctly and "1.9" is not lexicographically mistaken relative
+    // to "1.20".
     for (const auto& entry : cveDatabase[dbKey]) {
         std::string dbVersion = entry.value("version", "");
-        
-        // Flexible version matching: exact match or prefix match
-        if (!dbVersion.empty()) {
-            bool match = false;
-            if (version == dbVersion) match = true;
-            else if (version.rfind(dbVersion, 0) == 0) match = true; // Extracted "2.4.49" starts with DB "2.4"
-            else if (dbVersion.rfind(version, 0) == 0) match = true; // Extracted "2.4" starts with DB "2.4.49"
-            else if (banner.find(dbVersion) != std::string::npos) match = true; // Direct banner match
 
-            if (match) {
-                CveInfo info;
-                info.cveId = entry.value("cve", "");
-                info.severity = entry.value("severity", "");
-                info.description = entry.value("desc", "");
-                info.msfModule = entry.value("msf_module", ""); 
-                results.push_back(info);
-            }
+        if (!dbVersion.empty() && compareVersions(version, dbVersion) == 0) {
+            CveInfo info;
+            info.cveId = entry.value("cve", "");
+            info.severity = entry.value("severity", "");
+            info.description = entry.value("desc", "");
+            info.msfModule = entry.value("msf_module", "");
+            results.push_back(info);
         }
     }
-    // Agar local DB mein nahi mila, toh NVD API se try karein
+    // Agar local DB mein nahi mila, toh NVD-mirror (cve.circl.lu) se try
+    // karein. fetch() ab khud detected `version` ko har candidate CVE ke CPE
+    // data ke against verify karta hai aur sirf confirmed matches return
+    // karta hai -- product-name-only keyword match ab nahi hota.
     if (results.empty() && !version.empty()) {
-        std::string searchQuery = dbKey + " " + version;
-        auto apiResults = NvdApi::fetch(searchQuery, 5000); // 5 sec timeout
+        auto apiResults = NvdApi::fetch(dbKey, version, 5000); // 5 sec timeout
         for (auto& cve : apiResults) {
             cve.description = "[API] " + cve.description;
             results.push_back(cve);
