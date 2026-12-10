@@ -9,8 +9,12 @@ namespace reconx {
 
 class NvdApi {
 public:
-    // Fetches CVEs from NVD API based on keyword (e.g., "Apache 2.4.49")
-    static std::vector<CveInfo> fetch(const std::string& keyword, int timeoutMs);
+    // Fetches CVEs for a product from cve.circl.lu and returns ONLY the ones
+    // whose reported vulnerable_configuration (CPE) list actually contains
+    // `version`. A CVE with no verifiable version data for this product is
+    // dropped rather than included, so an unmatched/unverifiable version
+    // never silently appears as "vulnerable" in the results.
+    static std::vector<CveInfo> fetch(const std::string& product, const std::string& version, int timeoutMs);
 };
 
 } // namespace reconx
